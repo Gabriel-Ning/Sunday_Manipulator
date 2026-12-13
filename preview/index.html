@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rTT02 · 人形双臂装配</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:#173b35;background:#e8edeb;display:grid;grid-template-columns:minmax(0,1fr) 300px;height:100dvh}main{position:relative;min-height:0;overflow:hidden}canvas{display:block;touch-action:none}header,nav,#status{position:absolute;z-index:1}header{top:4%;left:4%;pointer-events:none}small,output,#coords{font:12px ui-monospace,monospace}h1{margin:.3em 0;font-size:clamp(20px,3vw,34px)}nav{bottom:3%;left:4%;display:flex;gap:6px}button{color:inherit;background:white;border:1px solid #b5c5bd;border-radius:5px;padding:7px 11px;cursor:pointer}button:hover{background:#dfede5}#status{top:46%;text-align:center;width:100%;pointer-events:none}aside{background:#f7f9f7;border-left:1px solid #c4d0c9;padding:20px;overflow:auto}h2{font-size:17px;margin:0 0 10px}details{border-top:1px solid #cfd9d3;padding:10px 0}summary{cursor:pointer;font-weight:600}label{display:grid;grid-template-columns:1fr auto;margin-top:10px;font-size:13px}input{grid-column:1/-1;width:100%;accent-color:#14796d}#coords{white-space:pre;line-height:1.7}p{line-height:1.5}#feedback{color:#80520b;min-height:1.4em}#reset{margin-top:10px}@media(max-width:760px){body{grid-template-columns:1fr;grid-template-rows:57dvh 43dvh}aside{border-top:1px solid #c4d0c9;padding:12px 18px}}
+</style>
+<main><header><small>rTT02 / RX75S</small><h1>人形双臂装配</h1></header><div id="status" role="status">正在加载装配模型…</div>
+<nav aria-label="相机视角"><button data-view="perspective">立体</button><button data-view="front">正面</button><button data-view="side">侧面</button></nav></main>
+<aside><h2>末端位置</h2><p>拖动腕端圆点，在当前视图平面内移动。切换视角可调整深度。拖动空白处旋转，滚轮缩放。</p><div id="coords"></div><div id="feedback" role="status"></div><h2>关节控制</h2><div id="joints"></div><button id="reset">全部归零</button></aside>
+<script src="three-viewer.js"></script><script src="motion.js"></script><script src="viewer.js"></script></html>
