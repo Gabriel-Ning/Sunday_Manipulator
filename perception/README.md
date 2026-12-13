@@ -48,4 +48,4 @@ uv run --group perception python perception/project_mask.py perception/examples/
 
 如只需要位姿，使用 [inference.py](inference.py) 的 `--K` 和 `--model` 参数。输出 R 为从面板到相机的旋转矩阵，t 为毫米单位的平移。面板 +Z 指向屏幕外，相机采用 OpenCV 坐标。
 
-[回到工作站与资产](../README.md) · [继续迭代](NEXT_ITERATION.md)
+[回到工作站与资产](../README.md)

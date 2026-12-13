@@ -2,7 +2,7 @@
 
 从地面料框中取出竖放的液晶仪表，翻转至屏面朝上，放入输送线上的定位工装。本仓库提供同一任务的两套入口：可交互的机器人工作站，以及从单张 RGB 图像估计面板六自由度位姿的基线。
 
-[仿真加载与控制](SIMULATION.md) · [位姿识别案例](perception/README.md) · [下一轮实验计划](perception/NEXT_ITERATION.md)
+[仿真加载与控制](SIMULATION.md) · [位姿识别案例](perception/README.md)
 
 ## 工作站与面板资产
 
