@@ -1,6 +1,6 @@
 # Sunday Manipulator
 
-rTT02 躯干与 RX75S 左右臂的完整固定基座模型。整机包含 24 个刚体、4 个固定关节和 19 个可动关节，其中躯干 5 轴、左右臂各 7 轴。原始质量之和为 66.391 kg。基座为 `base_link`，Z 轴向上，两腕末端坐标系为 `l_link8` 和 `r_link8`。
+以下基础版包含 rTT02 躯干与 RX75S 左右臂，共 24 个刚体、4 个固定关节和 19 个可动关节，其中躯干 5 轴、左右臂各 7 轴。原始质量之和为 66.391 kg。基座为 `base_link`，Z 轴向上，两腕末端坐标系为 `l_link8` 和 `r_link8`。
 
 | 使用环境 | 资产入口 | 加载方式 |
 | --- | --- | --- |
@@ -8,6 +8,33 @@ rTT02 躯干与 RX75S 左右臂的完整固定基座模型。整机包含 24 个
 | MuJoCo | [mujoco/sunday.xml](mujoco/sunday.xml) | 原生 MJCF，包含 19 个同名位置执行器，依赖 meshes 目录 |
 | NVIDIA Isaac Sim | [usd/sunday.usdc](usd/sunday.usdc) | 可单独复制，在场景中作为 USD Reference 加载，默认 prim 为 `/Sunday` |
 | 浏览器 | [preview](preview) | 本地生成网页资源后可使用关节滑块、末端拖动及坐标读数 |
+
+## 液晶仪表抓放工作站
+
+![MuJoCo 整机与料框视图](assets/workcell.jpg)
+
+| 资产 | MuJoCo | Isaac Sim / USD | 可编辑源 |
+| --- | --- | --- | --- |
+| 抓放工作站 | [workcell.xml](mujoco/workcell.xml) | [workcell.usdc](usd/workcell.usdc) | [场景构建脚本](scripts/build_workcell.py) |
+| 带手整机，39 自由度 | [sunday_full.xml](mujoco/sunday_full.xml) | [sunday_full.usdc](usd/sunday_full.usdc) | [完整 URDF](urdf/sunday_full.urdf) |
+| 液晶仪表总成，自由刚体 | [panel.xml](mujoco/panel.xml) | [panel.usdc](usd/panel.usdc) | [Blender](assets/panel/instrument.blend) · [STEP 压缩包](assets/panel/SC3EA-3820010-D2.step.gz) |
+| 两列八槽料框，固定 | [bin.xml](mujoco/bin.xml) | [bin.usdc](usd/bin.usdc) | [槽位与尺寸参数，米](assets/bin/layout.json) |
+
+从仓库根目录运行以下命令可以打开工作站，验证模型，或将面板复位到指定槽位。Isaac Sim 中打开 `usd/workcell.usdc` 并播放即可。单独引用面板 USD 时请保留相邻的 `meshes/panel` 相对目录，以解析标签纹理。
+
+```sh
+uv sync --locked
+uv run python -m mujoco.viewer --mjcf=mujoco/workcell.xml
+uv run python scripts/validate_workcell.py
+uv run python scripts/reset_panel.py --row 3 --column 1
+/path/to/isaac-sim/python.sh scripts/validate_workcell_isaac.py
+```
+
+- **机器人**。整机 STEP 中的左右五指手、相机支架与 Gemini 相机外壳按各自腕部零位配准。五指各有两段独立驱动，正角度闭合。驱动名称如 `l_index_1_joint` 与 `r_thumb_2_joint`，MuJoCo 以弧度设置位置目标。手指分段、铰轴、行程、力矩、附件质量和惯量均为仿真假设，原始总装未给出执行器和传动参数。相机入口为 MuJoCo 的 `l_wrist_camera`、`r_wrist_camera` 和 USD 对应相机外壳下的 `wrist_camera`。视场与光轴根据外壳及手指位置估计。
+- **面板**。包围盒为 242.97 × 129.75 × 57.66 mm。物体原点在 CAD 包围盒中心，X 朝屏幕右侧、Y 朝屏幕上侧、Z 指向屏幕外。运行时网格按部件和材质减面，保留熄屏玻璃、外壳、卡扣和标签。完整分辨率外观见 [Blender 四视图](assets/panel/preview.jpg)。物理模型使用 0.48 kg 的估计质量和六个接触盒。实物标签为 SC3EBE-3820010-D2，CAD 型号为 SC3EA-3820010-D2，两者的几何差异仍待实测。
+- **工位**。依据 1.jpg 和 1.qt 重建料框外壁、纵向隔板及中间下凹的横向隔板。槽中心距估计为横向 260 mm、纵向 79 mm。框固定在承台上，初始场景放一件仪表。行号 0 至 7 从机器人侧起算，列号 0 至 1 沿料框 +X 排列。传送带为静止支撑面，指定放置位为 `place_pose`。工位布局、间隙和摩擦参数可在构建脚本中调整。
+- **策略接入**。通过 `panel_pose` 读取或复位面板自由关节，获取物体位姿。可从 `scripts/reset_panel.py` 导入 `reset_panel(model, data, row, column)` 重置指定槽位。验证覆盖关节响应、全部槽位的静置接触和目的地支撑，实际抓取成功率需用策略评测。
+- **重新生成**。修改完整 URDF 后执行 `uv run python scripts/build_physics.py --full`。修改料框参数或工位后执行 `uv run python scripts/build_workcell.py`。如修改 Blender 面板材质或形状，先用 Blender 5.2 执行 `blender -b assets/panel/instrument.blend -P scripts/export_panel.py`，再构建工位。面板与料框的 MJCF 和 USD 均可独立复用。
 
 ## 加载
 

@@ -1,0 +1,441 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Sunday">
+  <compiler angle="radian" meshdir="../meshes" inertiafromgeom="false" />
+  <option timestep="0.002" integrator="implicitfast" />
+  <asset>
+    <mesh name="base_link_visual" file="base_link.stl" />
+    <mesh name="base_link_collision" file="collision/base_link.stl" />
+    <mesh name="Link1_visual" file="Link1.stl" />
+    <mesh name="Link1_collision" file="collision/Link1.stl" />
+    <mesh name="Link2_visual" file="Link2.stl" />
+    <mesh name="Link2_collision" file="collision/Link2.stl" />
+    <mesh name="Link3_visual" file="mujoco/Link3.msh" />
+    <mesh name="Link3_collision" file="collision/Link3.stl" />
+    <mesh name="Link4_visual" file="Link4.stl" />
+    <mesh name="Link4_collision" file="collision/Link4.stl" />
+    <mesh name="Link5_visual" file="mujoco/Link5.msh" />
+    <mesh name="Link5_collision" file="collision/Link5.stl" />
+    <mesh name="l_baselink_visual" file="l_baselink.stl" />
+    <mesh name="l_baselink_collision" file="collision/l_baselink.stl" />
+    <mesh name="l_link1_visual" file="l_link1.stl" />
+    <mesh name="l_link1_collision" file="collision/l_link1.stl" />
+    <mesh name="l_link2_visual" file="l_link2.stl" />
+    <mesh name="l_link2_collision" file="collision/l_link2.stl" />
+    <mesh name="l_link3_visual" file="l_link3.stl" />
+    <mesh name="l_link3_collision" file="collision/l_link3.stl" />
+    <mesh name="l_link4_visual" file="l_link4.stl" />
+    <mesh name="l_link4_collision" file="collision/l_link4.stl" />
+    <mesh name="l_link5_visual" file="l_link5.stl" />
+    <mesh name="l_link5_collision" file="collision/l_link5.stl" />
+    <mesh name="l_link6_visual" file="l_link6.stl" />
+    <mesh name="l_link6_collision" file="collision/l_link6.stl" />
+    <mesh name="l_link7_visual" file="l_link7.stl" />
+    <mesh name="l_link7_collision" file="collision/l_link7.stl" />
+    <mesh name="l_link8_visual" file="l_link8.stl" />
+    <mesh name="l_link8_collision" file="collision/l_link8.stl" />
+    <mesh name="l_palm_visual" file="hands/l_palm.stl" />
+    <mesh name="l_palm_collision" file="collision/l_palm.stl" />
+    <mesh name="l_index_1_visual" file="hands/l_index_1.stl" />
+    <mesh name="l_index_1_collision" file="collision/l_index_1.stl" />
+    <mesh name="l_index_2_visual" file="hands/l_index_2.stl" />
+    <mesh name="l_index_2_collision" file="collision/l_index_2.stl" />
+    <mesh name="l_middle_1_visual" file="hands/l_middle_1.stl" />
+    <mesh name="l_middle_1_collision" file="collision/l_middle_1.stl" />
+    <mesh name="l_middle_2_visual" file="hands/l_middle_2.stl" />
+    <mesh name="l_middle_2_collision" file="collision/l_middle_2.stl" />
+    <mesh name="l_ring_1_visual" file="hands/l_ring_1.stl" />
+    <mesh name="l_ring_1_collision" file="collision/l_ring_1.stl" />
+    <mesh name="l_ring_2_visual" file="hands/l_ring_2.stl" />
+    <mesh name="l_ring_2_collision" file="collision/l_ring_2.stl" />
+    <mesh name="l_little_1_visual" file="hands/l_little_1.stl" />
+    <mesh name="l_little_1_collision" file="collision/l_little_1.stl" />
+    <mesh name="l_little_2_visual" file="hands/l_little_2.stl" />
+    <mesh name="l_little_2_collision" file="collision/l_little_2.stl" />
+    <mesh name="l_thumb_1_visual" file="hands/l_thumb_1.stl" />
+    <mesh name="l_thumb_1_collision" file="collision/l_thumb_1.stl" />
+    <mesh name="l_thumb_2_visual" file="hands/l_thumb_2.stl" />
+    <mesh name="l_thumb_2_collision" file="collision/l_thumb_2.stl" />
+    <mesh name="l_camera_bracket_visual" file="hands/l_camera_bracket.stl" />
+    <mesh name="l_camera_bracket_collision" file="collision/l_camera_bracket.stl" />
+    <mesh name="l_camera_housing_visual" file="hands/l_camera_housing.stl" />
+    <mesh name="l_camera_housing_collision" file="collision/l_camera_housing.stl" />
+    <mesh name="r_baselink_visual" file="r_baselink.stl" />
+    <mesh name="r_baselink_collision" file="collision/r_baselink.stl" />
+    <mesh name="r_link1_visual" file="r_link1.stl" />
+    <mesh name="r_link1_collision" file="collision/r_link1.stl" />
+    <mesh name="r_link2_visual" file="r_link2.stl" />
+    <mesh name="r_link2_collision" file="collision/r_link2.stl" />
+    <mesh name="r_link3_visual" file="r_link3.stl" />
+    <mesh name="r_link3_collision" file="collision/r_link3.stl" />
+    <mesh name="r_link4_visual" file="r_link4.stl" />
+    <mesh name="r_link4_collision" file="collision/r_link4.stl" />
+    <mesh name="r_link5_visual" file="r_link5.stl" />
+    <mesh name="r_link5_collision" file="collision/r_link5.stl" />
+    <mesh name="r_link6_visual" file="r_link6.stl" />
+    <mesh name="r_link6_collision" file="collision/r_link6.stl" />
+    <mesh name="r_link7_visual" file="r_link7.stl" />
+    <mesh name="r_link7_collision" file="collision/r_link7.stl" />
+    <mesh name="r_link8_visual" file="r_link8.stl" />
+    <mesh name="r_link8_collision" file="collision/r_link8.stl" />
+    <mesh name="r_palm_visual" file="hands/r_palm.stl" />
+    <mesh name="r_palm_collision" file="collision/r_palm.stl" />
+    <mesh name="r_index_1_visual" file="hands/r_index_1.stl" />
+    <mesh name="r_index_1_collision" file="collision/r_index_1.stl" />
+    <mesh name="r_index_2_visual" file="hands/r_index_2.stl" />
+    <mesh name="r_index_2_collision" file="collision/r_index_2.stl" />
+    <mesh name="r_middle_1_visual" file="hands/r_middle_1.stl" />
+    <mesh name="r_middle_1_collision" file="collision/r_middle_1.stl" />
+    <mesh name="r_middle_2_visual" file="hands/r_middle_2.stl" />
+    <mesh name="r_middle_2_collision" file="collision/r_middle_2.stl" />
+    <mesh name="r_ring_1_visual" file="hands/r_ring_1.stl" />
+    <mesh name="r_ring_1_collision" file="collision/r_ring_1.stl" />
+    <mesh name="r_ring_2_visual" file="hands/r_ring_2.stl" />
+    <mesh name="r_ring_2_collision" file="collision/r_ring_2.stl" />
+    <mesh name="r_little_1_visual" file="hands/r_little_1.stl" />
+    <mesh name="r_little_1_collision" file="collision/r_little_1.stl" />
+    <mesh name="r_little_2_visual" file="hands/r_little_2.stl" />
+    <mesh name="r_little_2_collision" file="collision/r_little_2.stl" />
+    <mesh name="r_thumb_1_visual" file="hands/r_thumb_1.stl" />
+    <mesh name="r_thumb_1_collision" file="collision/r_thumb_1.stl" />
+    <mesh name="r_thumb_2_visual" file="hands/r_thumb_2.stl" />
+    <mesh name="r_thumb_2_collision" file="collision/r_thumb_2.stl" />
+    <mesh name="r_camera_bracket_visual" file="hands/r_camera_bracket.stl" />
+    <mesh name="r_camera_bracket_collision" file="collision/r_camera_bracket.stl" />
+    <mesh name="r_camera_housing_visual" file="hands/r_camera_housing.stl" />
+    <mesh name="r_camera_housing_collision" file="collision/r_camera_housing.stl" />
+  </asset>
+  <worldbody>
+    <body name="base_link" pos="0 0 0" quat="1 0 0 0">
+      <inertial mass="30.9214191487092" pos="-0.000179186737072 0.0100182933706 0.158197200712" quat="0.999978318168 -0.00640681048516 -0.000782418160638 0.00130529522072" diaginertia="0.223466689757 0.305211238342 0.405493900845" />
+      <geom name="base_link_visual" type="mesh" mesh="base_link_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.898039215686 0.917647058824 0.929411764706 1" />
+      <geom name="base_link_collision" type="mesh" mesh="base_link_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+      <body name="Link1" pos="0 0 0.287503499985" quat="1 0 0 0">
+        <inertial mass="5.00853024312509" pos="-0.0115655885065 4.03719752221e-06 0.300241118316" quat="-0.481134817639 0.473620710447 0.525750875629 0.517473406724" diaginertia="0.00920879125409 0.0164597223799 0.0171772967757" />
+        <geom name="Link1_visual" type="mesh" mesh="Link1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.898039215686 0.917647058824 0.929411764706 1" />
+        <geom name="Link1_collision" type="mesh" mesh="Link1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+        <joint name="joint1" type="slide" axis="0 0 1" range="0 0.15" />
+        <body name="Link2" pos="-0.073 0 0.383" quat="0.707106781187 0 0.707106781187 0">
+          <inertial mass="6.24752289549577" pos="-0.134360581597 -0.000365793025008 0.0749376477288" quat="0.703131271849 0.703151476259 -0.0745205162458 0.0750407132224" diaginertia="0.0250270522188 0.0304694551794 0.0473034118952" />
+          <geom name="Link2_visual" type="mesh" mesh="Link2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.898039215686 0.917647058824 0.929411764706 1" />
+          <geom name="Link2_collision" type="mesh" mesh="Link2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+          <joint name="joint2" type="hinge" axis="0 0 1" range="-1.57 0" />
+          <body name="Link3" pos="-0.234000000002 0 0.073" quat="0.707106781187 0 -0.707106781187 0">
+            <inertial mass="4.67562324234019" pos="-0.000857713537409 0.00115226210351 0.1814126058" quat="0.503087794263 0.496542750662 -0.498160612066 0.5021792236" diaginertia="0.0187602704509 0.0346220910177 0.0443676042522" />
+            <geom name="Link3_visual" type="mesh" mesh="Link3_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.792156862745 0.819607843137 0.933333333333 1" />
+            <geom name="Link3_collision" type="mesh" mesh="Link3_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+            <joint name="joint3" type="hinge" axis="0 0 1" range="-1.57 1.57" />
+            <body name="Link4" pos="0 0 0.425" quat="1 0 0 0">
+              <inertial mass="0.207033853881607" pos="0.00150048363174 0.00021315254395 0.0399105531073" quat="-0.420273586465 -0.415355188283 -0.564510881751 0.576348544261" diaginertia="9.17355394329e-05 0.000112094251089 0.000128797239025" />
+              <geom name="Link4_visual" type="mesh" mesh="Link4_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.792156862745 0.819607843137 0.933333333333 1" />
+              <geom name="Link4_collision" type="mesh" mesh="Link4_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+              <joint name="joint4" type="hinge" axis="0 0 -1" range="-1.57 1.57" />
+              <body name="Link5" pos="0.0370000000005 0 0.0505369387255" quat="0.707106781187 0 -0.707106781187 0">
+                <inertial mass="0.7939159843027" pos="0.119904531393 0.000690636911218 0.0351196922652" quat="0.57332462258 0.419047948244 -0.568654604789 0.415126046723" diaginertia="0.00219184826256 0.0032249406798 0.00350770225789" />
+                <geom name="Link5_visual" type="mesh" mesh="Link5_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.792156862745 0.819607843137 0.933333333333 1" />
+                <geom name="Link5_collision" type="mesh" mesh="Link5_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                <joint name="joint5" type="hinge" axis="0 0 -1" range="0 1.57" />
+              </body>
+            </body>
+            <body name="l_baselink" pos="-0.04 0 0.353" quat="0.707106781187 0 -0.707106781187 0">
+              <inertial mass="1.233" pos="1.9e-05 -0.000117 0.062107" quat="-0.705999272568 0.0355353002815 0.707112744204 0.0171416613002" diaginertia="0.00088318680237 0.00114997323471 0.00115698296292" />
+              <geom name="l_baselink_visual" type="mesh" mesh="l_baselink_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1" />
+              <geom name="l_baselink_collision" type="mesh" mesh="l_baselink_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+              <body name="l_link1" pos="0 0 0.1855" quat="1 0 0 0">
+                <inertial mass="1.821" pos="-0.000138 -0.000982 -0.012182" quat="-0.706011490031 -0.00665349606174 0.707669553649 0.0265952960546" diaginertia="0.00190052322941 0.0027265619579 0.00304546681269" />
+                <geom name="l_link1_visual" type="mesh" mesh="l_link1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                <geom name="l_link1_collision" type="mesh" mesh="l_link1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                <joint name="l_joint1" type="hinge" axis="0 0 1" range="-3.054 3.054" />
+                <body name="l_link2" pos="0 0 0" quat="0.499998163397 -0.499999999997 -0.499999999997 -0.500001836603">
+                  <inertial mass="1.774" pos="0.000688 -0.098869 -0.001" quat="-0.50472377239 -0.493732566308 0.505043290538 0.496400383999" diaginertia="0.00207972548659 0.00725420342743 0.00778213308599" />
+                  <geom name="l_link2_visual" type="mesh" mesh="l_link2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                  <geom name="l_link2_collision" type="mesh" mesh="l_link2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                  <joint name="l_joint2" type="hinge" axis="0 0 1" range="-0.261 3.054" />
+                  <body name="l_link3" pos="0 -0.292 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603">
+                    <inertial mass="1.346" pos="0.000217 -0.000308 -0.016346" quat="0.707438131747 -0.021279873069 -0.706451494877 0.0021776450924" diaginertia="0.00124974560946 0.00234766152966 0.00270322486088" />
+                    <geom name="l_link3_visual" type="mesh" mesh="l_link3_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                    <geom name="l_link3_collision" type="mesh" mesh="l_link3_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                    <joint name="l_joint3" type="hinge" axis="0 0 1" range="-3.054 3.054" />
+                    <body name="l_link4" pos="0 0 0" quat="0.707105482511 0.707108079859 0 0">
+                      <inertial mass="1.062" pos="-9e-06 0.089133 -0.001106" quat="0.489168315335 0.51052596381 -0.48943935271 -0.51041818107" diaginertia="0.000973019587844 0.00292513031217 0.00323642809999" />
+                      <geom name="l_link4_visual" type="mesh" mesh="l_link4_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                      <geom name="l_link4_collision" type="mesh" mesh="l_link4_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                      <joint name="l_joint4" type="hinge" axis="0 0 1" range="-1.832 1.832" />
+                      <body name="l_link5" pos="0 0.294 0" quat="0.500399839961 -0.499601678107 0.500398004818 0.499599840046">
+                        <inertial mass="1.027" pos="-0.000449 -0.000689 -0.086584" quat="0.0133083278384 -0.693760635233 0.0284190203334 0.719521666591" diaginertia="0.000907899487434 0.00140078191827 0.0016762805943" />
+                        <geom name="l_link5_visual" type="mesh" mesh="l_link5_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                        <geom name="l_link5_collision" type="mesh" mesh="l_link5_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                        <joint name="l_joint5" type="hinge" axis="0 0 1" range="-2.967 2.967" />
+                        <body name="l_link6" pos="0 0 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603">
+                          <inertial mass="0.637" pos="-2e-06 -0.000177 0.000105" quat="-0.4931047866 -0.507114961847 0.490696194546 0.508821510514" diaginertia="0.00026472030474 0.000353491600703 0.000356858094557" />
+                          <geom name="l_link6_visual" type="mesh" mesh="l_link6_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                          <geom name="l_link6_collision" type="mesh" mesh="l_link6_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                          <joint name="l_joint6" type="hinge" axis="0 0 1" range="-1.134 0.349" />
+                          <body name="l_link7" pos="0 0 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603">
+                            <inertial mass="0.149" pos="-7.3e-05 -0.026804 -0.023401" quat="-0.683577366702 0.176248270161 0.172249015037 0.687014416019" diaginertia="7.87266118265e-05 0.000200730873376 0.000211244514797" />
+                            <geom name="l_link7_visual" type="mesh" mesh="l_link7_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                            <geom name="l_link7_collision" type="mesh" mesh="l_link7_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                            <joint name="l_joint7" type="hinge" axis="0 0 1" range="-1.745 1.57" />
+                            <body name="l_link8" pos="0 -0.105 1.0897e-05" quat="0.707105482511 0.707108079859 0 0">
+                              <inertial mass="0.22" pos="0.000104 9e-06 -0.016572" quat="0.999413345595 0.00105687179029 0.00763362631935 0.0333702774693" diaginertia="9.09318441953e-05 9.17043781519e-05 0.000115276777653" />
+                              <geom name="l_link8_visual" type="mesh" mesh="l_link8_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                              <geom name="l_link8_collision" type="mesh" mesh="l_link8_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              <body name="l_palm" pos="0 0 0" quat="1 0 0 0">
+                                <inertial mass="0.38" pos="0.0024930404 0.0053344803 0.09101001" quat="-0.5 0.5 0.5 0.5" diaginertia="0.000529678290826 0.0008125161199 0.0009601651111" />
+                                <geom name="l_palm_visual" type="mesh" mesh="l_palm_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.24 0.25 0.26 1" />
+                                <geom name="l_palm_collision" type="mesh" mesh="l_palm_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                <body name="l_index_1" pos="0.03 -0.003 0.15" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.0020599613 -0.00051402195 0.02338574" quat="-0.5 0.5 0.5 0.5" diaginertia="2.72494885816e-06 7.56834598934e-06 7.64125521038e-06" />
+                                  <geom name="l_index_1_visual" type="mesh" mesh="l_index_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="l_index_1_collision" type="mesh" mesh="l_index_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="l_index_1_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  <body name="l_index_2" pos="0.005 -0.001 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00082165906 -0.001042675 0.022433152" quat="-0.5 0.5 0.5 0.5" diaginertia="9.99520015234e-07 4.66226791404e-06 4.71319616079e-06" />
+                                    <geom name="l_index_2_visual" type="mesh" mesh="l_index_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="l_index_2_collision" type="mesh" mesh="l_index_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="l_index_2_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="l_middle_1" pos="0.008 -0.009 0.16" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.00050460394 0.00032487051 0.023459299" quat="0.707106781187 0 0.707106781187 0" diaginertia="2.35590679393e-06 6.98597474134e-06 7.2433037988e-06" />
+                                  <geom name="l_middle_1_visual" type="mesh" mesh="l_middle_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="l_middle_1_collision" type="mesh" mesh="l_middle_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="l_middle_1_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  <body name="l_middle_2" pos="0.001 -0.002 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.0001479996 -0.00021196465 0.022857804" quat="-0.5 0.5 0.5 0.5" diaginertia="9.86300613869e-07 4.63833753234e-06 4.67868794478e-06" />
+                                    <geom name="l_middle_2_visual" type="mesh" mesh="l_middle_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="l_middle_2_collision" type="mesh" mesh="l_middle_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="l_middle_2_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="l_ring_1" pos="-0.014 -0.015 0.15" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="-0.00034470493 0.00080350734 0.023284145" quat="0.707106781187 0 0.707106781187 0" diaginertia="2.68877188731e-06 7.56945251296e-06 7.61136247283e-06" />
+                                  <geom name="l_ring_1_visual" type="mesh" mesh="l_ring_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="l_ring_1_collision" type="mesh" mesh="l_ring_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="l_ring_1_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  <body name="l_ring_2" pos="-0.004 -0.001 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00021210568 -0.001392326 0.02234003" quat="-0.5 0.5 0.5 0.5" diaginertia="1.07830573509e-06 4.66090064407e-06 4.79274855651e-06" />
+                                    <geom name="l_ring_2_visual" type="mesh" mesh="l_ring_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="l_ring_2_collision" type="mesh" mesh="l_ring_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="l_ring_2_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="l_little_1" pos="-0.036 -0.021 0.14" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="-0.0016266612 0.0012675175 0.022854853" quat="-0.5 0.5 0.5 0.5" diaginertia="3.1852001663e-06 7.89697810022e-06 8.22725121634e-06" />
+                                  <geom name="l_little_1_visual" type="mesh" mesh="l_little_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="l_little_1_collision" type="mesh" mesh="l_little_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="l_little_1_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  <body name="l_little_2" pos="-0.007 -0.002 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="-0.002239574 -0.00049831245 0.021319309" quat="-0.5 0.5 0.5 0.5" diaginertia="1.25568308408e-06 4.65814260448e-06 4.94931649575e-06" />
+                                    <geom name="l_little_2_visual" type="mesh" mesh="l_little_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="l_little_2_collision" type="mesh" mesh="l_little_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="l_little_2_joint" type="hinge" axis="-1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="l_thumb_1" pos="0.042 0.025 0.074" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.0095338002 0.0083066294 0.022528292" quat="-0.5 0.5 0.5 0.5" diaginertia="1.11769187211e-05 1.82026914602e-05 1.91948762789e-05" />
+                                  <geom name="l_thumb_1_visual" type="mesh" mesh="l_thumb_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="l_thumb_1_collision" type="mesh" mesh="l_thumb_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="l_thumb_1_joint" type="hinge" axis="0.6 -0.8 0" range="0 1.35" />
+                                  <body name="l_thumb_2" pos="0.018 0.015 0.056" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.000633764 0.00060851919 0.011042407" quat="-0.5 0.5 0.5 0.5" diaginertia="2.45820944104e-06 3.97897553248e-06 4.05470860658e-06" />
+                                    <geom name="l_thumb_2_visual" type="mesh" mesh="l_thumb_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="l_thumb_2_collision" type="mesh" mesh="l_thumb_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="l_thumb_2_joint" type="hinge" axis="0.6 -0.8 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="l_camera_bracket" pos="-0.017240895 0.029571212 -0.0027709094" quat="1 0 0 0">
+                                <inertial mass="0.09" pos="-1.444672e-18 -3.61168e-19 1.80584e-19" quat="-0.707106781187 0 0 0.707106781187" diaginertia="7.390037789e-05 0.00011273803022 0.00016310339559" />
+                                <geom name="l_camera_bracket_visual" type="mesh" mesh="l_camera_bracket_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.16 0.17 0.18 1" />
+                                <geom name="l_camera_bracket_collision" type="mesh" mesh="l_camera_bracket_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              </body>
+                              <body name="l_camera_housing" pos="-0.050975743 0.08798842 0.0038176506" quat="1 0 0 0">
+                                <camera name="l_wrist_camera" pos="0.00820419576958 -0.0141611319552 0.0331836332176" xyaxes="-0.970770508832 0 0.240009623104 0.0918596741428 0.923858876705 0.371546196588" fovy="60" />
+                                <inertial mass="0.12" pos="0 3.2187769e-19 -1.6093884e-19" quat="-0.707106781187 0 0 0.707106781187" diaginertia="6.71586308464e-05 7.17654204716e-05 7.19038026944e-05" />
+                                <geom name="l_camera_housing_visual" type="mesh" mesh="l_camera_housing_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.16 0.17 0.18 1" />
+                                <geom name="l_camera_housing_collision" type="mesh" mesh="l_camera_housing_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="r_baselink" pos="0.04 0 0.353" quat="4.32978028118e-17 0.707106781187 -4.32978028118e-17 0.707106781187">
+              <inertial mass="1.233" pos="6.5e-05 8.5e-05 0.062107" quat="-0.69744792189 0.0661035099543 0.709339455017 0.0776804980569" diaginertia="0.000883223237996 0.00115258854939 0.00115433821262" />
+              <geom name="r_baselink_visual" type="mesh" mesh="r_baselink_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1" />
+              <geom name="r_baselink_collision" type="mesh" mesh="r_baselink_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+              <body name="r_link1" pos="0 0 0.1855" quat="1 0 0 0">
+                <inertial mass="1.821" pos="0.000138 0.000982 -0.012182" quat="0.707669553649 -0.0265952960546 -0.706011490031 0.00665349606174" diaginertia="0.00190052322941 0.0027265619579 0.00304546681269" />
+                <geom name="r_link1_visual" type="mesh" mesh="r_link1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                <geom name="r_link1_collision" type="mesh" mesh="r_link1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                <joint name="r_joint1" type="hinge" axis="0 0 1" range="-3.054 3.054" />
+                <body name="r_link2" pos="0 0 0" quat="0.499998163397 -0.499999999997 -0.499999999997 -0.500001836603">
+                  <inertial mass="1.774" pos="0.000719 -0.09887 0.001075" quat="-0.493899668179 -0.504609181202 0.496418021546 0.504977068692" diaginertia="0.00207951334904 0.00725428533569 0.00778136131527" />
+                  <geom name="r_link2_visual" type="mesh" mesh="r_link2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                  <geom name="r_link2_collision" type="mesh" mesh="r_link2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                  <joint name="r_joint2" type="hinge" axis="0 0 1" range="-0.261 3.054" />
+                  <body name="r_link3" pos="0 -0.292 0" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603">
+                    <inertial mass="1.346" pos="-0.000201 0.000271 -0.016361" quat="-0.706276380088 -0.00231741151534 0.707598743793 0.021732977627" diaginertia="0.00125428472 0.00234701546869 0.00270731081131" />
+                    <geom name="r_link3_visual" type="mesh" mesh="r_link3_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                    <geom name="r_link3_collision" type="mesh" mesh="r_link3_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                    <joint name="r_joint3" type="hinge" axis="0 0 1" range="-3.054 3.054" />
+                    <body name="r_link4" pos="0 0 0" quat="0.707105482511 0.707108079859 0 0">
+                      <inertial mass="1.062" pos="2e-06 0.089123 0.001105" quat="-0.510449062362 -0.489308634808 0.510509786324 0.489283734354" diaginertia="0.000973016557243 0.00292575843731 0.00323708700545" />
+                      <geom name="r_link4_visual" type="mesh" mesh="r_link4_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                      <geom name="r_link4_collision" type="mesh" mesh="r_link4_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                      <joint name="r_joint4" type="hinge" axis="0 0 1" range="-1.832 1.832" />
+                      <body name="r_link5" pos="0 0.294 0" quat="0.500399839961 -0.499601678107 0.500398004818 0.499599840046">
+                        <inertial mass="1.027" pos="-0.000456 -0.000702 -0.086593" quat="0.028153073487 0.719563226247 0.0137661453227 -0.69371943978" diaginertia="0.000906958703035 0.00140078131237 0.00167558898459" />
+                        <geom name="r_link5_visual" type="mesh" mesh="r_link5_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                        <geom name="r_link5_collision" type="mesh" mesh="r_link5_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                        <joint name="r_joint5" type="hinge" axis="0 0 1" range="-2.967 2.967" />
+                        <body name="r_link6" pos="0 0 0" quat="0.499998163397 0.499999999997 0.499999999997 -0.500001836603">
+                          <inertial mass="0.637" pos="2e-06 -0.000177 -0.000103" quat="-0.492981898256 -0.506596228259 0.490582029171 0.5095668574" diaginertia="0.000264717553062 0.000353587315745 0.000356765131193" />
+                          <geom name="r_link6_visual" type="mesh" mesh="r_link6_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                          <geom name="r_link6_collision" type="mesh" mesh="r_link6_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                          <joint name="r_joint6" type="hinge" axis="0 0 1" range="-0.349 1.134" />
+                          <body name="r_link7" pos="0 0 0" quat="0.499998163397 0.499999999997 -0.499999999997 0.500001836603">
+                            <inertial mass="0.148" pos="-7.2e-05 0.02681 -0.023405" quat="-0.176296272924 0.683564441404 0.687002734579 0.17229776923" diaginertia="7.86985956381e-05 0.000200650874421 0.00021115652994" />
+                            <geom name="r_link7_visual" type="mesh" mesh="r_link7_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                            <geom name="r_link7_collision" type="mesh" mesh="r_link7_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                            <joint name="r_joint7" type="hinge" axis="0 0 1" range="-1.57 1.745" />
+                            <body name="r_link8" pos="0 0.105 0" quat="0.707105482511 -0.707108079859 0 0">
+                              <inertial mass="0.22" pos="0.000103 9e-06 -0.016572" quat="0.999413345595 0.00105687179029 0.00763362631935 0.0333702774693" diaginertia="9.09318441953e-05 9.17043781519e-05 0.000115276777653" />
+                              <geom name="r_link8_visual" type="mesh" mesh="r_link8_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.89804 0.91765 0.92941 1" />
+                              <geom name="r_link8_collision" type="mesh" mesh="r_link8_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              <body name="r_palm" pos="0 0 0" quat="1 0 0 0">
+                                <inertial mass="0.38" pos="0.0024998452 -0.0053362914 0.091011578" quat="-0.5 0.5 0.5 0.5" diaginertia="0.000529686799227 0.000812540988852 0.000960192105" />
+                                <geom name="r_palm_visual" type="mesh" mesh="r_palm_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.24 0.25 0.26 1" />
+                                <geom name="r_palm_collision" type="mesh" mesh="r_palm_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                <body name="r_index_1" pos="0.03 0.003 0.15" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.0020686898 0.00051355958 0.023384921" quat="-0.5 0.5 0.5 0.5" diaginertia="2.7248919937e-06 7.56843802813e-06 7.64136981162e-06" />
+                                  <geom name="r_index_1_visual" type="mesh" mesh="r_index_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="r_index_1_collision" type="mesh" mesh="r_index_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="r_index_1_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  <body name="r_index_2" pos="0.005 0.001 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00083000141 0.0010436183 0.022432513" quat="-0.5 0.5 0.5 0.5" diaginertia="9.99563936016e-07 4.66224158431e-06 4.71328241609e-06" />
+                                    <geom name="r_index_2_visual" type="mesh" mesh="r_index_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="r_index_2_collision" type="mesh" mesh="r_index_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="r_index_2_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="r_middle_1" pos="0.008 0.009 0.16" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.00051290382 -0.00032523851 0.023458932" quat="0.707106781187 0 0.707106781187 0" diaginertia="2.35586650054e-06 6.98597099134e-06 7.24326755051e-06" />
+                                  <geom name="r_middle_1_visual" type="mesh" mesh="r_middle_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="r_middle_1_collision" type="mesh" mesh="r_middle_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="r_middle_1_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  <body name="r_middle_2" pos="0.001 0.002 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00015713312 0.00021762544 0.022857464" quat="-0.5 0.5 0.5 0.5" diaginertia="9.85775893631e-07 4.63781099431e-06 4.67869569733e-06" />
+                                    <geom name="r_middle_2_visual" type="mesh" mesh="r_middle_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="r_middle_2_collision" type="mesh" mesh="r_middle_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="r_middle_2_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="r_ring_1" pos="-0.014 0.015 0.15" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="-0.00033643447 -0.00080383599 0.023283857" quat="0.707106781187 0 0.707106781187 0" diaginertia="2.68874182646e-06 7.56931848328e-06 7.61134669201e-06" />
+                                  <geom name="r_ring_1_visual" type="mesh" mesh="r_ring_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="r_ring_1_collision" type="mesh" mesh="r_ring_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="r_ring_1_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  <body name="r_ring_2" pos="-0.004 0.001 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00022101469 0.0013972327 0.02233995" quat="-0.5 0.5 0.5 0.5" diaginertia="1.07777484707e-06 4.66041753751e-06 4.79272037982e-06" />
+                                    <geom name="r_ring_2_visual" type="mesh" mesh="r_ring_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="r_ring_2_collision" type="mesh" mesh="r_ring_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="r_ring_2_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="r_little_1" pos="-0.036 0.021 0.14" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="-0.0016186102 -0.001268228 0.022854903" quat="-0.5 0.5 0.5 0.5" diaginertia="3.18514350427e-06 7.89701688164e-06 8.2271658572e-06" />
+                                  <geom name="r_little_1_visual" type="mesh" mesh="r_little_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="r_little_1_collision" type="mesh" mesh="r_little_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="r_little_1_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  <body name="r_little_2" pos="-0.007 0.002 0.045" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="-0.0022311226 0.00049804113 0.021319471" quat="-0.5 0.5 0.5 0.5" diaginertia="1.25561999412e-06 4.65816758084e-06 4.94925059862e-06" />
+                                    <geom name="r_little_2_visual" type="mesh" mesh="r_little_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="r_little_2_collision" type="mesh" mesh="r_little_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="r_little_2_joint" type="hinge" axis="1 0 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                                <body name="r_thumb_1" pos="0.042 -0.025 0.074" quat="1 0 0 0">
+                                  <inertial mass="0.028" pos="0.0095412937 -0.0083084312 0.022532394" quat="-0.5 0.5 0.5 0.5" diaginertia="1.11768104404e-05 1.82022171633e-05 1.91948814861e-05" />
+                                  <geom name="r_thumb_1_visual" type="mesh" mesh="r_thumb_1_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                  <geom name="r_thumb_1_collision" type="mesh" mesh="r_thumb_1_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                  <joint name="r_thumb_1_joint" type="hinge" axis="-0.6 -0.8 0" range="0 1.35" />
+                                  <body name="r_thumb_2" pos="0.018 -0.015 0.056" quat="1 0 0 0">
+                                    <inertial mass="0.018" pos="0.00064183386 -0.00060487541 0.011042497" quat="-0.5 0.5 0.5 0.5" diaginertia="2.45897873729e-06 3.9797183451e-06 4.05466258348e-06" />
+                                    <geom name="r_thumb_2_visual" type="mesh" mesh="r_thumb_2_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.38 0.39 0.4 1" />
+                                    <geom name="r_thumb_2_collision" type="mesh" mesh="r_thumb_2_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                                    <joint name="r_thumb_2_joint" type="hinge" axis="-0.6 -0.8 0" range="0 1.35" />
+                                  </body>
+                                </body>
+                              </body>
+                              <body name="r_camera_bracket" pos="-0.017234933 -0.029575754 -0.0027689068" quat="1 0 0 0">
+                                <inertial mass="0.09" pos="0 7.2233621e-19 -9.0292027e-20" quat="-0.707106781187 0 0 0.707106781187" diaginertia="7.38999034538e-05 0.000112738947063 0.000163104094522" />
+                                <geom name="r_camera_bracket_visual" type="mesh" mesh="r_camera_bracket_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.16 0.17 0.18 1" />
+                                <geom name="r_camera_bracket_collision" type="mesh" mesh="r_camera_bracket_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              </body>
+                              <body name="r_camera_housing" pos="-0.051039567 -0.088093491 0.0038691803" quat="1 0 0 0">
+                                <camera name="r_wrist_camera" pos="0.00821417517357 0.0141775373354 0.0331741580348" xyaxes="-0.970686444217 0 0.240349385297 -0.0920962806375 0.92367506639 -0.371944413618" fovy="60" />
+                                <inertial mass="0.12" pos="-6.4382066e-19 0 0" quat="-0.707106781187 0 0 0.707106781187" diaginertia="6.71729429607e-05 7.17375174566e-05 7.18917230697e-05" />
+                                <geom name="r_camera_housing_visual" type="mesh" mesh="r_camera_housing_visual" pos="0 0 0" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.16 0.17 0.18 1" />
+                                <geom name="r_camera_housing_collision" type="mesh" mesh="r_camera_housing_collision" pos="0 0 0" quat="1 0 0 0" group="3" contype="1" conaffinity="2" />
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="joint1" joint="joint1" kp="8000" kv="800" ctrlrange="0 0.15" />
+    <position name="joint2" joint="joint2" kp="450" kv="45" ctrlrange="-1.57 0" />
+    <position name="joint3" joint="joint3" kp="450" kv="45" ctrlrange="-1.57 1.57" />
+    <position name="joint4" joint="joint4" kp="450" kv="45" ctrlrange="-1.57 1.57" />
+    <position name="joint5" joint="joint5" kp="450" kv="45" ctrlrange="0 1.57" />
+    <position name="l_joint1" joint="l_joint1" kp="80" kv="8" ctrlrange="-3.054 3.054" forcerange="-60 60" />
+    <position name="l_joint2" joint="l_joint2" kp="80" kv="8" ctrlrange="-0.261 3.054" forcerange="-60 60" />
+    <position name="l_joint3" joint="l_joint3" kp="80" kv="8" ctrlrange="-3.054 3.054" forcerange="-30 30" />
+    <position name="l_joint4" joint="l_joint4" kp="80" kv="8" ctrlrange="-1.832 1.832" forcerange="-30 30" />
+    <position name="l_joint5" joint="l_joint5" kp="80" kv="8" ctrlrange="-2.967 2.967" forcerange="-10 10" />
+    <position name="l_joint6" joint="l_joint6" kp="80" kv="8" ctrlrange="-1.134 0.349" forcerange="-10 10" />
+    <position name="l_joint7" joint="l_joint7" kp="80" kv="8" ctrlrange="-1.745 1.57" forcerange="-10 10" />
+    <position name="l_index_1_joint" joint="l_index_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_index_2_joint" joint="l_index_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_middle_1_joint" joint="l_middle_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_middle_2_joint" joint="l_middle_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_ring_1_joint" joint="l_ring_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_ring_2_joint" joint="l_ring_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_little_1_joint" joint="l_little_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_little_2_joint" joint="l_little_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_thumb_1_joint" joint="l_thumb_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="l_thumb_2_joint" joint="l_thumb_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_joint1" joint="r_joint1" kp="80" kv="8" ctrlrange="-3.054 3.054" forcerange="-60 60" />
+    <position name="r_joint2" joint="r_joint2" kp="80" kv="8" ctrlrange="-0.261 3.054" forcerange="-60 60" />
+    <position name="r_joint3" joint="r_joint3" kp="80" kv="8" ctrlrange="-3.054 3.054" forcerange="-30 30" />
+    <position name="r_joint4" joint="r_joint4" kp="80" kv="8" ctrlrange="-1.832 1.832" forcerange="-30 30" />
+    <position name="r_joint5" joint="r_joint5" kp="80" kv="8" ctrlrange="-2.967 2.967" forcerange="-10 10" />
+    <position name="r_joint6" joint="r_joint6" kp="80" kv="8" ctrlrange="-0.349 1.134" forcerange="-10 10" />
+    <position name="r_joint7" joint="r_joint7" kp="80" kv="8" ctrlrange="-1.57 1.745" forcerange="-10 10" />
+    <position name="r_index_1_joint" joint="r_index_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_index_2_joint" joint="r_index_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_middle_1_joint" joint="r_middle_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_middle_2_joint" joint="r_middle_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_ring_1_joint" joint="r_ring_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_ring_2_joint" joint="r_ring_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_little_1_joint" joint="r_little_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_little_2_joint" joint="r_little_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_thumb_1_joint" joint="r_thumb_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="r_thumb_2_joint" joint="r_thumb_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+  </actuator>
+</mujoco>

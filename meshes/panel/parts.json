@@ -1,0 +1,194 @@
+[
+  {
+    "name": "panel_00",
+    "component": "Film edge | pull tab",
+    "color": [
+      0.11999999731779099,
+      0.4099999964237213,
+      0.0860000029206276
+    ],
+    "metallic": 0.0,
+    "roughness": 0.3400000035762787,
+    "texture": null
+  },
+  {
+    "name": "panel_01",
+    "component": "Film edge | unresolved print 0",
+    "color": [
+      0.46000000834465027,
+      0.47999998927116394,
+      0.46000000834465027
+    ],
+    "metallic": 0.0,
+    "roughness": 0.41999998688697815,
+    "texture": null
+  },
+  {
+    "name": "panel_02",
+    "component": "Film edge | unresolved print 1",
+    "color": [
+      0.46000000834465027,
+      0.47999998927116394,
+      0.46000000834465027
+    ],
+    "metallic": 0.0,
+    "roughness": 0.41999998688697815,
+    "texture": null
+  },
+  {
+    "name": "panel_03",
+    "component": "Film edge | warning strip",
+    "color": [
+      0.00800000037997961,
+      0.009999999776482582,
+      0.010999999940395355
+    ],
+    "metallic": 0.0,
+    "roughness": 0.30000001192092896,
+    "texture": null
+  },
+  {
+    "name": "panel_04",
+    "component": "PCB",
+    "color": [
+      0.017999999225139618,
+      0.06199999898672104,
+      0.035999998450279236
+    ],
+    "metallic": 0.0,
+    "roughness": 0.4099999964237213,
+    "texture": null
+  },
+  {
+    "name": "panel_05",
+    "component": "PCB",
+    "color": [
+      0.013000000268220901,
+      0.014999999664723873,
+      0.01600000075995922
+    ],
+    "metallic": 0.0,
+    "roughness": 0.36000001430511475,
+    "texture": null
+  },
+  {
+    "name": "panel_06",
+    "component": "PCB",
+    "color": [
+      0.5,
+      0.5299999713897705,
+      0.5099999904632568
+    ],
+    "metallic": 0.800000011920929,
+    "roughness": 0.3400000035762787,
+    "texture": null
+  },
+  {
+    "name": "panel_07",
+    "component": "Rear label 1.1",
+    "color": [
+      0.1599999964237213,
+      0.49000000953674316,
+      0.10000000149011612
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5400000214576721,
+    "texture": "label_1.png"
+  },
+  {
+    "name": "panel_08",
+    "component": "Rear label 1.2",
+    "color": [
+      0.1599999964237213,
+      0.49000000953674316,
+      0.10000000149011612
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5400000214576721,
+    "texture": "label_2.png"
+  },
+  {
+    "name": "panel_09",
+    "component": "Rear label 2.1",
+    "color": [
+      0.1599999964237213,
+      0.49000000953674316,
+      0.10000000149011612
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5400000214576721,
+    "texture": "label_1.png"
+  },
+  {
+    "name": "panel_10",
+    "component": "Rear label 2.2",
+    "color": [
+      0.1599999964237213,
+      0.49000000953674316,
+      0.10000000149011612
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5400000214576721,
+    "texture": "label_2.png"
+  },
+  {
+    "name": "panel_11",
+    "component": "SC3EA-3820011",
+    "color": [
+      0.014000000432133675,
+      0.017999999225139618,
+      0.01850000023841858
+    ],
+    "metallic": 0.0,
+    "roughness": 0.23000000417232513,
+    "texture": null
+  },
+  {
+    "name": "panel_12",
+    "component": "液晶",
+    "color": [
+      0.00800000037997961,
+      0.009999999776482582,
+      0.010999999940395355
+    ],
+    "metallic": 0.0,
+    "roughness": 0.30000001192092896,
+    "texture": null
+  },
+  {
+    "name": "panel_13",
+    "component": "液晶",
+    "color": [
+      0.012000000104308128,
+      0.01600000075995922,
+      0.017999999225139618
+    ],
+    "metallic": 0.0,
+    "roughness": 0.19499999284744263,
+    "texture": null
+  },
+  {
+    "name": "panel_14",
+    "component": "螺钉",
+    "color": [
+      0.09000000357627869,
+      0.10000000149011612,
+      0.10000000149011612
+    ],
+    "metallic": 0.800000011920929,
+    "roughness": 0.30000001192092896,
+    "texture": null
+  },
+  {
+    "name": "panel_15",
+    "component": "金属卡扣",
+    "color": [
+      0.5600000023841858,
+      0.6000000238418579,
+      0.6100000143051147
+    ],
+    "metallic": 0.8899999856948853,
+    "roughness": 0.25999999046325684,
+    "texture": null
+  }
+]

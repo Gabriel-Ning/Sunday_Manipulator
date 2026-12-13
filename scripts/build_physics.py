@@ -47,8 +47,9 @@ def usdmesh(stage, path, mesh):
     return prim
 
 
-def build():
-    source = ET.parse(URDF)
+def build(full=False):
+    stem = "sunday_full" if full else "sunday"
+    source = ET.parse(ROOT / "urdf" / (stem + ".urdf"))
     links = {link.get("name"): link for link in source.findall("link")}
     mj = ET.Element("mujoco", model="Sunday")
     make = ET.SubElement
@@ -58,7 +59,7 @@ def build():
     world = make(mj, "worldbody")
     actuators = make(mj, "actuator")
 
-    stage = Usd.Stage.CreateNew(str(ROOT / "usd/sunday.usdc"))
+    stage = Usd.Stage.CreateNew(str(ROOT / "usd" / (stem + ".usdc")))
     UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
     UsdGeom.SetStageMetersPerUnit(stage, 1)
     UsdPhysics.SetStageKilogramsPerUnit(stage, 1)
@@ -90,6 +91,24 @@ def build():
         rigid.AddTranslateOp().Set(Gf.Vec3d(*pos))
         rigid.AddOrientOp().Set(gfquat(rot))
         UsdPhysics.RigidBodyAPI.Apply(rigid.GetPrim())
+        if name.endswith("_camera_housing"):
+            # Approximate optical axis toward fingers, with the lens outside the casing.
+            forward = np.array([0, 0, .21]) - local_pos
+            forward /= np.linalg.norm(forward)
+            back = -forward
+            right = np.cross([0, 1, 0], back)
+            right /= np.linalg.norm(right)
+            up = np.cross(back, right)
+            lens = forward * .037
+            make(body, "camera", name=name[:1] + "_wrist_camera", pos=numbers(lens),
+                 xyaxes=numbers(np.r_[right, up]), fovy="60")
+            camera = UsdGeom.Camera.Define(stage, path + "/wrist_camera")
+            camera.AddTranslateOp().Set(Gf.Vec3d(*lens))
+            camera.AddOrientOp().Set(gfquat(Rotation.from_matrix(np.column_stack([right, up, back]))))
+            camera.CreateHorizontalApertureAttr(20.955)
+            camera.CreateVerticalApertureAttr(15.716)
+            camera.CreateFocalLengthAttr(13.61)
+            camera.CreateClippingRangeAttr((.01, 10))
         inertia = link.find("inertial")
         mass = inertia.find("mass").get("value")
         center, axes = origin(inertia.find("origin"))
@@ -157,10 +176,10 @@ def build():
                 linear = kind == "prismatic"
                 axis = np.fromstring(joint.find("axis").get("xyz"), sep=" ")
                 # USD supports positive cardinal axes. Rotate both joint frames for negative Z.
-                if not np.allclose(abs(axis), [0,0,1]):
-                    raise ValueError(f"Unexpected joint axis: {jname}")
-                if axis[2] < 0:
+                if axis[2] < -0.999999:
                     align = Rotation.from_rotvec([math.pi,0,0])
+                elif not np.allclose(axis, [0, 0, 1]):
+                    align = Rotation.align_vectors([axis], [[0, 0, 1]])[0]
                 uj.CreateAxisAttr("Z")
                 limit = joint.find("limit")
                 lo, hi, effort = (float(limit.get(k)) for k in ("lower","upper","effort"))
@@ -171,6 +190,8 @@ def build():
                      range=numbers([lo,hi]))
                 # Simulation position servos. Manufacturer torso effort values are unspecified (0).
                 kp, kd = (8000, 800) if linear else ((450,45) if jname.startswith("joint") else (80,8))
+                if name.endswith(("_1", "_2")):
+                    kp, kd = 2.5, 0.08
                 force = dict(forcerange=numbers([-effort,effort])) if effort > 0 else {}
                 make(actuators, "position", name=jname, joint=jname, kp=str(kp), kv=str(kd),
                      ctrlrange=numbers([lo,hi]), **force)
@@ -189,9 +210,12 @@ def build():
 
     add_link("base_link", world, np.zeros(3), Rotation.identity())
     ET.indent(mj)
-    ET.ElementTree(mj).write(ROOT/"mujoco/sunday.xml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(mj).write(ROOT/"mujoco"/(stem + ".xml"), encoding="utf-8", xml_declaration=True)
     stage.GetRootLayer().Save()
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--full", action="store_true")
+    build(parser.parse_args().full)

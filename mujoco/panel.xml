@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="panel">
+  <compiler angle="radian" meshdir="../meshes" texturedir="../meshes" />
+  <asset>
+    <texture name="label_1" type="2d" file="panel/label_1.png" />
+    <texture name="label_2" type="2d" file="panel/label_2.png" />
+    <mesh name="panel_00" file="panel/panel_00.msh" inertia="shell" />
+    <material name="panel_00" rgba="0.119999997318 0.409999996424 0.0860000029206 1" metallic="0.0" roughness="0.3400000035762787" />
+    <mesh name="panel_01" file="panel/panel_01.msh" inertia="shell" />
+    <material name="panel_01" rgba="0.460000008345 0.479999989271 0.460000008345 1" metallic="0.0" roughness="0.41999998688697815" />
+    <mesh name="panel_02" file="panel/panel_02.msh" inertia="shell" />
+    <material name="panel_02" rgba="0.460000008345 0.479999989271 0.460000008345 1" metallic="0.0" roughness="0.41999998688697815" />
+    <mesh name="panel_03" file="panel/panel_03.msh" inertia="shell" />
+    <material name="panel_03" rgba="0.00800000037998 0.00999999977648 0.0109999999404 1" metallic="0.0" roughness="0.30000001192092896" />
+    <mesh name="panel_04" file="panel/panel_04.msh" inertia="shell" />
+    <material name="panel_04" rgba="0.0179999992251 0.0619999989867 0.0359999984503 1" metallic="0.0" roughness="0.4099999964237213" />
+    <mesh name="panel_05" file="panel/panel_05.msh" inertia="shell" />
+    <material name="panel_05" rgba="0.0130000002682 0.0149999996647 0.01600000076 1" metallic="0.0" roughness="0.36000001430511475" />
+    <mesh name="panel_06" file="panel/panel_06.msh" inertia="shell" />
+    <material name="panel_06" rgba="0.5 0.52999997139 0.509999990463 1" metallic="0.800000011920929" roughness="0.3400000035762787" />
+    <mesh name="panel_07" file="panel/panel_07.msh" inertia="shell" />
+    <material name="panel_07" rgba="1 1 1 1" metallic="0.0" roughness="0.5400000214576721" texture="label_1" />
+    <mesh name="panel_08" file="panel/panel_08.msh" inertia="shell" />
+    <material name="panel_08" rgba="1 1 1 1" metallic="0.0" roughness="0.5400000214576721" texture="label_2" />
+    <mesh name="panel_09" file="panel/panel_09.msh" inertia="shell" />
+    <material name="panel_09" rgba="1 1 1 1" metallic="0.0" roughness="0.5400000214576721" texture="label_1" />
+    <mesh name="panel_10" file="panel/panel_10.msh" inertia="shell" />
+    <material name="panel_10" rgba="1 1 1 1" metallic="0.0" roughness="0.5400000214576721" texture="label_2" />
+    <mesh name="panel_11" file="panel/panel_11.msh" inertia="shell" />
+    <material name="panel_11" rgba="0.0140000004321 0.0179999992251 0.0185000002384 1" metallic="0.0" roughness="0.23000000417232513" />
+    <mesh name="panel_12" file="panel/panel_12.msh" inertia="shell" />
+    <material name="panel_12" rgba="0.00800000037998 0.00999999977648 0.0109999999404 1" metallic="0.0" roughness="0.30000001192092896" />
+    <mesh name="panel_13" file="panel/panel_13.msh" inertia="shell" />
+    <material name="panel_13" rgba="0.0120000001043 0.01600000076 0.0179999992251 1" metallic="0.0" roughness="0.19499999284744263" />
+    <mesh name="panel_14" file="panel/panel_14.msh" inertia="shell" />
+    <material name="panel_14" rgba="0.0900000035763 0.10000000149 0.10000000149 1" metallic="0.800000011920929" roughness="0.30000001192092896" />
+    <mesh name="panel_15" file="panel/panel_15.msh" inertia="shell" />
+    <material name="panel_15" rgba="0.560000002384 0.600000023842 0.610000014305 1" metallic="0.8899999856948853" roughness="0.25999999046325684" />
+  </asset>
+  <worldbody>
+    <body name="panel">
+      <freejoint name="panel_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+</mujoco>
