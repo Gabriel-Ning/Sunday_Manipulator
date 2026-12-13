@@ -25,15 +25,18 @@
 ```sh
 uv sync --locked
 uv run python -m mujoco.viewer --mjcf=mujoco/workcell.xml
+uv run python scripts/panel_task.py --panel panel_03
 uv run python scripts/validate_workcell.py
-uv run python scripts/reset_panel.py --row 3 --column 1
+uv run python scripts/reset_panel.py --row 7 --column 1
 /path/to/isaac-sim/python.sh scripts/validate_workcell_isaac.py
 ```
 
 - **机器人**。整机 STEP 中的左右五指手、相机支架与 Gemini 相机外壳按各自腕部零位配准。五指各有两段独立驱动，正角度闭合。驱动名称如 `l_index_1_joint` 与 `r_thumb_2_joint`，MuJoCo 以弧度设置位置目标。手指分段、铰轴、行程、力矩、附件质量和惯量均为仿真假设，原始总装未给出执行器和传动参数。相机入口为 MuJoCo 的 `l_wrist_camera`、`r_wrist_camera` 和 USD 对应相机外壳下的 `wrist_camera`。视场与光轴根据外壳及手指位置估计。
 - **面板**。包围盒为 242.97 × 129.75 × 57.66 mm。物体原点在 CAD 包围盒中心，X 朝屏幕右侧、Y 朝屏幕上侧、Z 指向屏幕外。运行时网格按部件和材质减面，保留熄屏玻璃、外壳、卡扣和标签。完整分辨率外观见 [Blender 四视图](assets/panel/preview.jpg)。物理模型使用 0.48 kg 的估计质量和六个接触盒。实物标签为 SC3EBE-3820010-D2，CAD 型号为 SC3EA-3820010-D2，两者的几何差异仍待实测。
-- **工位**。依据 1.jpg 和 1.qt 重建料框外壁、纵向隔板及中间下凹的横向隔板。槽中心距估计为横向 260 mm、纵向 79 mm。框固定在承台上，初始场景放一件仪表。行号 0 至 7 从机器人侧起算，列号 0 至 1 沿料框 +X 排列。传送带为静止支撑面，指定放置位为 `place_pose`。工位布局、间隙和摩擦参数可在构建脚本中调整。
-- **策略接入**。通过 `panel_pose` 读取或复位面板自由关节，获取物体位姿。可从 `scripts/reset_panel.py` 导入 `reset_panel(model, data, row, column)` 重置指定槽位。验证覆盖关节响应、全部槽位的静置接触和目的地支撑，实际抓取成功率需用策略评测。
+- **工位**。依据 1.jpg 和 1.qt 重建料框外壁、纵向隔板及中间下凹的横向隔板。槽中心距估计为横向 260 mm、纵向 79 mm。料框直接落地，默认装八件独立的自由刚体。行号 0 至 7 从机器人侧起算，列号 0 至 1 沿料框 +X 排列。带面上的黑色定位工装沿 +Y 输送 350 mm，`place_pose` 随工装运动。料框位置、已装槽位和工装行程见 [任务配置](assets/bin/task.json)。
+- **作业流程**。视频约 0–3 秒可见多件竖放的低位周转框，约 6–12 秒可见带面上的黑色定位工装与屏面朝上的仪表。按本任务要求把单只工作料框直接放在地面。一个回合从八件中选一件，提离框沿，翻转至屏面朝上，放入工装，释放后稳定 0.25 秒，再沿带线送出。几何尺度与 0.12 m/s 的指令速度是仿真设定。
+- **MuJoCo 策略接入**。在仓库根目录从 `scripts.panel_task` 导入 `PanelTask`。调用 `mujoco.mj_resetData(model, data)` 后，用 `task = PanelTask(model, data, panel="panel_03")` 选择目标。命名顺序为 `panel`、`panel_01` 至 `panel_07`，对应配置中的槽位顺序。每步写入机器人驱动，调用 `mujoco.mj_step(model, data)` 后调用 `task.update()`。返回值依次为 `pick`、`place`、`dispatch`、`success`；任务对象控制第 40 个执行器 `belt_index`。提离判据要求目标仍与手部接触且整个面板超过框沿。落座判据检查指定面板与工装接触、手部脱离、朝向及中心偏差。用 `reset_panel(model, data, row, column, panel)` 可把指定面板移到空槽。
+- **Isaac 接入**。抓取物体位于 `/workcell/panel*`，移动工装位于 `/workcell/carrier`，目标坐标系是其下的 `place_pose`。通过 `/workcell/belt_index` 的线性 drive 目标控制送出。Python 阶段判定器使用 MuJoCo 接口。验证覆盖初始多件稳定接触、指定点的位置可达性和落座后的输送，完整抓放轨迹由策略生成。
 - **重新生成**。修改完整 URDF 后执行 `uv run python scripts/build_physics.py --full`。修改料框参数或工位后执行 `uv run python scripts/build_workcell.py`。如修改 Blender 面板材质或形状，先用 Blender 5.2 执行 `blender -b assets/panel/instrument.blend -P scripts/export_panel.py`，再构建工位。面板与料框的 MJCF 和 USD 均可独立复用。
 
 ## 加载

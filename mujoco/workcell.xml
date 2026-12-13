@@ -433,7 +433,7 @@
     </body>
     <light pos="0 .3 2.6" dir="0 0 -1" diffuse=".75 .75 .75" ambient=".25 .25 .25" />
     <light pos="0 2 2" dir="0 -1 -.5" diffuse=".7 .7 .7" castshadow="false" />
-    <body name="bin" pos="0 0.65 0.74" euler="0 0 0">
+    <body name="bin" pos="0 0.65 0" euler="0 0 0">
       <geom name="base" type="box" pos="0 0 0.0045" size="0.269 0.325 0.0045" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.29 0.28 0.34 1" />
       <geom name="side_0" type="box" pos="-0.2645 0 0.0665" size="0.0045 0.325 0.0665" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.29 0.28 0.34 1" />
       <geom name="end_0" type="box" pos="0 -0.3205 0.0665" size="0.26 0.0045 0.0665" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.29 0.28 0.34 1" />
@@ -539,7 +539,7 @@
       <geom name="divider_7_1_5" type="box" pos="0.204285714286 0.237 0.05274" size="0.0185714285714 0.002 0.04374" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.38 0.39 0.36 1" />
       <geom name="divider_7_1_6" type="box" pos="0.241428571429 0.237 0.063" size="0.0185714285714 0.002 0.054" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.38 0.39 0.36 1" />
     </body>
-    <body name="panel" pos="-0.13 0.3735 0.817" euler="1.57079632679 0 0">
+    <body name="panel" pos="-0.13 0.3735 0.077" euler="1.57079632679 0 0">
       <freejoint name="panel_pose" />
       <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
       <geom name="panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
@@ -565,18 +565,205 @@
       <geom name="tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
       <geom name="post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
     </body>
+    <body name="panel_01" pos="0.13 0.3735 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_01_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_01_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_01_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_01_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_01_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_01_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_01_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_01_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_02" pos="-0.13 0.4525 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_02_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_02_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_02_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_02_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_02_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_02_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_02_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_02_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_03" pos="0.13 0.4525 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_03_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_03_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_03_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_03_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_03_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_03_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_03_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_03_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_04" pos="-0.13 0.5315 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_04_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_04_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_04_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_04_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_04_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_04_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_04_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_04_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_05" pos="0.13 0.6105 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_05_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_05_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_05_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_05_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_05_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_05_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_05_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_05_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_06" pos="-0.13 0.6895 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_06_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_06_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_06_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_06_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_06_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_06_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_06_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_06_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
+    <body name="panel_07" pos="0.13 0.6895 0.077" euler="1.57079632679 0 0">
+      <freejoint name="panel_07_pose" />
+      <inertial mass="0.48" pos="0 0 0" diaginertia="0.00081056 0.00249652 0.00303796" />
+      <geom name="panel_07_panel_00" type="mesh" mesh="panel_00" material="panel_00" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_01" type="mesh" mesh="panel_01" material="panel_01" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_02" type="mesh" mesh="panel_02" material="panel_02" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_03" type="mesh" mesh="panel_03" material="panel_03" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_04" type="mesh" mesh="panel_04" material="panel_04" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_05" type="mesh" mesh="panel_05" material="panel_05" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_06" type="mesh" mesh="panel_06" material="panel_06" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_07" type="mesh" mesh="panel_07" material="panel_07" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_08" type="mesh" mesh="panel_08" material="panel_08" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_09" type="mesh" mesh="panel_09" material="panel_09" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_10" type="mesh" mesh="panel_10" material="panel_10" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_11" type="mesh" mesh="panel_11" material="panel_11" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_12" type="mesh" mesh="panel_12" material="panel_12" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_13" type="mesh" mesh="panel_13" material="panel_13" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_14" type="mesh" mesh="panel_14" material="panel_14" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_panel_15" type="mesh" mesh="panel_15" material="panel_15" group="2" contype="0" conaffinity="0" />
+      <geom name="panel_07_glass" type="box" pos="0 0.007 0.021" size="0.119 0.055 0.0075" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_07_housing" type="box" pos="0 0.007 0.007" size="0.1145 0.053 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_07_tab_0" type="box" pos="-0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_07_post_0" type="box" pos="-0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_07_tab_2" type="box" pos="0.073 -0.055 0.008" size="0.024 0.0095 0.006" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+      <geom name="panel_07_post_2" type="box" pos="0.061 0.013 -0.013" size="0.007 0.007 0.015" contype="2" conaffinity="3" friction=".65 .008 .0002" group="3" rgba="0 0 0 0" />
+    </body>
     <body name="station">
       <geom name="floor" type="box" pos="0 0 -0.025" size="1.5 1.5 0.025" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.28 0.29 0.3 1" />
-      <geom name="bin_table" type="box" pos="0 0.65 0.722" size="0.285 0.34 0.018" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
-      <geom name="table_leg_0_0" type="box" pos="-0.25 0.35 0.35" size="0.0175 0.0175 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
-      <geom name="table_leg_0_1" type="box" pos="-0.25 0.95 0.35" size="0.0175 0.0175 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
-      <geom name="table_leg_1_0" type="box" pos="0.25 0.35 0.35" size="0.0175 0.0175 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
-      <geom name="table_leg_1_1" type="box" pos="0.25 0.95 0.35" size="0.0175 0.0175 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
       <geom name="belt" type="box" pos="0.46 0.5 0.724" size="0.15 0.42 0.017" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.2 0.23 0.23 1" />
       <geom name="belt_support_0" type="box" pos="0.46 0.15 0.35" size="0.105 0.021 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
       <geom name="belt_support_1" type="box" pos="0.46 0.85 0.35" size="0.105 0.021 0.35" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.35 0.37 0.38 1" />
-      <geom name="place_target" type="box" pos="0.46 0.32 0.75" size="0.135 0.085 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.19 0.38 0.28 1" />
-      <site name="place_pose" pos="0.46 0.32 0.788" size=".006" />
+    </body>
+    <body name="carrier" pos="0.46 0.32 0.75">
+      <joint name="belt_index" type="slide" axis="0 1 0" range="0 0.35" damping="12" />
+      <inertial pos="0 0 0" mass="2" diaginertia=".011 .019 .026" />
+      <geom name="place_target" type="box" pos="0 0 0" size="0.135 0.085 0.009" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="rest_left" type="box" pos="-0.075 -0.035 0.022" size="0.014 0.008 0.0125" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="rest_right" type="box" pos="0.075 -0.035 0.022" size="0.014 0.008 0.0125" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="nest_left" type="box" pos="-0.13 0 0.017" size="0.0045 0.08 0.0105" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="nest_right" type="box" pos="0.13 0 0.017" size="0.0045 0.08 0.0105" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="nest_front" type="box" pos="0 -0.078 0.017" size="0.125 0.0045 0.0105" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <geom name="nest_back" type="box" pos="0 0.078 0.017" size="0.125 0.0045 0.0105" contype="2" conaffinity="3" friction=".65 .008 .0002" rgba="0.045 0.05 0.052 1" />
+      <site name="place_pose" pos="0 0 .038" size=".006" />
     </body>
   </worldbody>
   <actuator>
@@ -619,5 +806,6 @@
     <position name="r_little_2_joint" joint="r_little_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
     <position name="r_thumb_1_joint" joint="r_thumb_1_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
     <position name="r_thumb_2_joint" joint="r_thumb_2_joint" kp="2.5" kv="0.08" ctrlrange="0 1.35" forcerange="-1.5 1.5" />
+    <position name="belt_index" joint="belt_index" kp="450" kv="65" ctrlrange="0 0.35" />
   </actuator>
 </mujoco>

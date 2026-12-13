@@ -12,8 +12,9 @@ from build_physics import ROOT, usdmesh, vec, numbers
 make = ET.SubElement
 CONFIG = json.loads((ROOT/'assets/bin/layout.json').read_text())
 MASS = .48
-BIN_POS = (0, .65, .74)
-GOAL = (.46,.32,.75)
+TASK = json.loads((ROOT/'assets/bin/task.json').read_text())
+BIN_POS = TASK['bin_position_m']
+GOAL = TASK['carrier_home_m']
 
 
 def stage_for(name):
@@ -167,35 +168,67 @@ def workcell(panel, bin_model):
     make(world,'light',pos='0 2 2',dir='0 -1 -.5',diffuse='.7 .7 .7',castshadow='false')
     make(mj.find('asset'),'texture',name='studio',type='skybox',builtin='gradient',
          rgb1='.40 .48 .54',rgb2='.72 .76 .79',width='64',height='384')
-    center=(BIN_POS[0]-(CONFIG['columns']-1)*CONFIG['pitch_x']/2,
-            BIN_POS[1]-(CONFIG['rows']-1)*CONFIG['pitch_y']/2,
-            BIN_POS[2]+CONFIG['bottom']+.068)
-    for model,pos,rot in [(bin_model,BIN_POS,0),(panel,center,90)]:
-        name=model.get('model')
+    for model in [bin_model, panel]:
         mj.find('asset').extend(deepcopy(list(model.find('asset'))))
+    instances = [('bin', bin_model, BIN_POS, 0)]
+    for i,(row,col) in enumerate(TASK['occupied_slots']):
+        center = (BIN_POS[0]+(col-(CONFIG['columns']-1)/2)*CONFIG['pitch_x'],
+                  BIN_POS[1]+(row-(CONFIG['rows']-1)/2)*CONFIG['pitch_y'],
+                  BIN_POS[2]+CONFIG['bottom']+.068)
+        instances.append(('panel' if i==0 else f'panel_{i:02}',panel,center,90))
+    for name,model,pos,rot in instances:
         node=deepcopy(model.find('worldbody/body'))
+        node.set('name',name)
+        if model is panel and name!='panel':
+            node.find('freejoint').set('name',name+'_pose')
+            for geom in node.findall('geom'):
+                geom.set('name',name+'_'+geom.get('name'))
         node.set('pos',numbers(pos))
         node.set('euler',numbers([np.deg2rad(rot),0,0]))
         world.append(node)
         ref=UsdGeom.Xform.Define(stage,'/workcell/'+name)
-        ref.GetPrim().GetReferences().AddReference(name+'.usdc')
+        ref.GetPrim().GetReferences().AddReference(model.get('model')+'.usdc')
         ref.AddTranslateOp().Set(Gf.Vec3d(*pos))
         ref.AddRotateXOp().Set(rot)
     base=make(world,'body',name='station')
     station=UsdGeom.Xform.Define(stage,'/workcell/station')
     box(base,stage,str(station.GetPath()),'floor',(0,0,-.025),(3,3,.05),(.28,.29,.30))
-    table_top = BIN_POS[2]
-    box(base,stage,str(station.GetPath()),'bin_table',(0,.65,table_top-.018),(.57,.68,.036),(.35,.37,.38))
-    for i,x in enumerate([-.25,.25]):
-        for j,y in enumerate([.35,.95]):
-            box(base,stage,str(station.GetPath()),f'table_leg_{i}_{j}',(x,y,.35),(.035,.035,.70),(.35,.37,.38))
     box(base,stage,str(station.GetPath()),'belt',(.46,.50,.724),(.30,.84,.034),(.20,.23,.23))
     for j,y in enumerate([.15,.85]):
         box(base,stage,str(station.GetPath()),f'belt_support_{j}',(.46,y,.35),(.21,.042,.70),(.35,.37,.38))
-    box(base,stage,str(station.GetPath()),'place_target',GOAL,(.27,.17,.018),(.19,.38,.28))
-    make(base,'site',name='place_pose',pos=numbers(np.array(GOAL)+[0,0,.038]),size='.006')
-    pose=UsdGeom.Xform.Define(stage,'/workcell/station/place_pose')
-    pose.AddTranslateOp().Set(Gf.Vec3d(*GOAL)+Gf.Vec3d(0,0,.038))
+    # Indexing fixture carries a seated part along the belt after release.
+    travel = TASK['carrier_travel_m']
+    carrier = make(world,'body',name='carrier',pos=numbers(GOAL))
+    make(carrier,'joint',name='belt_index',type='slide',axis='0 1 0',range=numbers([0,travel]),damping='12')
+    make(carrier,'inertial',pos='0 0 0',mass='2',diaginertia='.011 .019 .026')
+    make(mj.find('actuator'),'position',name='belt_index',joint='belt_index',kp='450',kv='65',
+         ctrlrange=numbers([0,travel]))
+    prim=UsdGeom.Xform.Define(stage,'/workcell/carrier')
+    prim.AddTranslateOp().Set(Gf.Vec3d(*GOAL))
+    UsdPhysics.RigidBodyAPI.Apply(prim.GetPrim())
+    UsdPhysics.MassAPI.Apply(prim.GetPrim()).CreateMassAttr(2)
+    rail=UsdPhysics.PrismaticJoint.Define(stage,'/workcell/belt_index')
+    rail.CreateBody1Rel().SetTargets([prim.GetPath()])
+    rail.CreateLocalPos0Attr(vec(GOAL))
+    rail.CreateAxisAttr('Y')
+    rail.CreateLowerLimitAttr(0)
+    rail.CreateUpperLimitAttr(travel)
+    drive=UsdPhysics.DriveAPI.Apply(rail.GetPrim(),'linear')
+    drive.CreateStiffnessAttr(450)
+    drive.CreateDampingAttr(65)
+    drive.CreateTargetPositionAttr(0)
+    for label,center,size in [
+        ('place_target',(0,0,0),(.27,.17,.018)),
+        ('rest_left',(-.075,-.035,.022),(.028,.016,.025)),
+        ('rest_right',(.075,-.035,.022),(.028,.016,.025)),
+        ('nest_left',(-.13,0,.017),(.009,.16,.021)),
+        ('nest_right',(.13,0,.017),(.009,.16,.021)),
+        ('nest_front',(0,-.078,.017),(.25,.009,.021)),
+        ('nest_back',(0,.078,.017),(.25,.009,.021))]:
+        box(carrier,stage,str(prim.GetPath()),label,center,size,(.045,.05,.052))
+    make(carrier,'site',name='place_pose',pos='0 0 .038',size='.006')
+    pose=UsdGeom.Xform.Define(stage,'/workcell/carrier/place_pose')
+    pose.AddTranslateOp().Set(Gf.Vec3d(0,0,.038))
     stage.GetRootLayer().Save()
     save_xml(mj,'workcell')
 
