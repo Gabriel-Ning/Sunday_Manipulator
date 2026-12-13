@@ -10,3 +10,9 @@ dependencies = [
     "usd-core",
     "yourdfpy",
 ]
+
+[dependency-groups]
+perception = [
+    "embreex>=4.4.0.post1",
+    "opencv-python-headless==4.14.0.94",
+]

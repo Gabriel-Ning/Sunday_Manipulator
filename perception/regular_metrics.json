@@ -1,0 +1,252 @@
+{
+  "val": {
+    "gt": 511,
+    "tp": 494,
+    "fp": 7,
+    "fn": 17,
+    "precision": 0.986,
+    "recall": 0.9667,
+    "t_mm_p50_p90": [
+      6.71,
+      41.53
+    ],
+    "rot_deg_p50_p90": [
+      4.05,
+      7.77
+    ],
+    "coarse_t_mm_p50_p90": [
+      7.64,
+      42.23
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.49,
+      7.48
+    ],
+    "joint_5mm_5deg_recall": 0.2348
+  },
+  "val_visible_0_0.1": {
+    "gt": 1,
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "t_mm_p50_p90": [
+      4.51,
+      4.51
+    ],
+    "rot_deg_p50_p90": [
+      2.38,
+      2.38
+    ],
+    "coarse_t_mm_p50_p90": [
+      6.51,
+      6.51
+    ],
+    "coarse_rot_deg_p50_p90": [
+      3.65,
+      3.65
+    ],
+    "joint_5mm_5deg_recall": 1.0
+  },
+  "val_visible_0.1_0.3": {
+    "gt": 60,
+    "tp": 57,
+    "fp": 0,
+    "fn": 3,
+    "precision": 1.0,
+    "recall": 0.95,
+    "t_mm_p50_p90": [
+      5.08,
+      9.81
+    ],
+    "rot_deg_p50_p90": [
+      3.86,
+      79.73
+    ],
+    "coarse_t_mm_p50_p90": [
+      5.41,
+      10.57
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.2,
+      77.96
+    ],
+    "joint_5mm_5deg_recall": 0.4167
+  },
+  "val_visible_0.3_0.6": {
+    "gt": 172,
+    "tp": 166,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.9651,
+    "t_mm_p50_p90": [
+      5.43,
+      44.37
+    ],
+    "rot_deg_p50_p90": [
+      3.88,
+      7.33
+    ],
+    "coarse_t_mm_p50_p90": [
+      6.59,
+      46.0
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.44,
+      7.09
+    ],
+    "joint_5mm_5deg_recall": 0.3256
+  },
+  "val_visible_0.6_1.01": {
+    "gt": 278,
+    "tp": 270,
+    "fp": 0,
+    "fn": 8,
+    "precision": 1.0,
+    "recall": 0.9712,
+    "t_mm_p50_p90": [
+      8.23,
+      42.08
+    ],
+    "rot_deg_p50_p90": [
+      4.28,
+      7.8
+    ],
+    "coarse_t_mm_p50_p90": [
+      8.95,
+      42.65
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.55,
+      7.53
+    ],
+    "joint_5mm_5deg_recall": 0.1367
+  },
+  "test": {
+    "gt": 498,
+    "tp": 476,
+    "fp": 16,
+    "fn": 22,
+    "precision": 0.9675,
+    "recall": 0.9558,
+    "t_mm_p50_p90": [
+      7.13,
+      55.67
+    ],
+    "rot_deg_p50_p90": [
+      4.23,
+      10.56
+    ],
+    "coarse_t_mm_p50_p90": [
+      8.36,
+      55.2
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.31,
+      8.62
+    ],
+    "joint_5mm_5deg_recall": 0.2028
+  },
+  "test_visible_0_0.1": {
+    "gt": 0,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "t_mm_p50_p90": [
+      null,
+      null
+    ],
+    "rot_deg_p50_p90": [
+      null,
+      null
+    ],
+    "coarse_t_mm_p50_p90": [
+      null,
+      null
+    ],
+    "coarse_rot_deg_p50_p90": [
+      null,
+      null
+    ],
+    "joint_5mm_5deg_recall": 0.0
+  },
+  "test_visible_0.1_0.3": {
+    "gt": 45,
+    "tp": 44,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9778,
+    "t_mm_p50_p90": [
+      6.19,
+      96.79
+    ],
+    "rot_deg_p50_p90": [
+      5.12,
+      130.58
+    ],
+    "coarse_t_mm_p50_p90": [
+      6.99,
+      96.81
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.83,
+      129.34
+    ],
+    "joint_5mm_5deg_recall": 0.1556
+  },
+  "test_visible_0.3_0.6": {
+    "gt": 175,
+    "tp": 164,
+    "fp": 0,
+    "fn": 11,
+    "precision": 1.0,
+    "recall": 0.9371,
+    "t_mm_p50_p90": [
+      6.16,
+      51.21
+    ],
+    "rot_deg_p50_p90": [
+      4.01,
+      9.75
+    ],
+    "coarse_t_mm_p50_p90": [
+      7.65,
+      55.58
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.32,
+      8.81
+    ],
+    "joint_5mm_5deg_recall": 0.3086
+  },
+  "test_visible_0.6_1.01": {
+    "gt": 278,
+    "tp": 268,
+    "fp": 0,
+    "fn": 10,
+    "precision": 1.0,
+    "recall": 0.964,
+    "t_mm_p50_p90": [
+      7.76,
+      52.16
+    ],
+    "rot_deg_p50_p90": [
+      4.19,
+      9.56
+    ],
+    "coarse_t_mm_p50_p90": [
+      8.86,
+      53.04
+    ],
+    "coarse_rot_deg_p50_p90": [
+      4.15,
+      7.18
+    ],
+    "joint_5mm_5deg_recall": 0.1439
+  }
+}

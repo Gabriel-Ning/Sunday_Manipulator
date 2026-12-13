@@ -1,0 +1,50 @@
+{
+  "bin320": {
+    "scenes": 320,
+    "instances": 2614,
+    "visibility_counts": [
+      2,
+      253,
+      831,
+      1528
+    ],
+    "front_back_confusions": 21,
+    "oracle_bin_and_facing_nominal_t_p50_p90": [
+      4.46,
+      6.5
+    ],
+    "oracle_bin_and_facing_nominal_r_p50_p90": [
+      4.02,
+      6.57
+    ],
+    "depth_raycast_samples": 3264,
+    "depth_abs_mm_p50_p90": [
+      0.25,
+      0.46
+    ]
+  },
+  "stress48": {
+    "scenes": 48,
+    "instances": 627,
+    "visibility_counts": [
+      174,
+      391,
+      62,
+      0
+    ],
+    "front_back_confusions": 50,
+    "oracle_bin_and_facing_nominal_t_p50_p90": [
+      4.52,
+      6.55
+    ],
+    "oracle_bin_and_facing_nominal_r_p50_p90": [
+      4.07,
+      6.66
+    ],
+    "depth_raycast_samples": 5088,
+    "depth_abs_mm_p50_p90": [
+      0.24,
+      0.45
+    ]
+  }
+}
